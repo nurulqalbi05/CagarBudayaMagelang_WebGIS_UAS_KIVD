@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WebGIS Cagar Budaya Kota Magelang</title>
+<link rel="stylesheet" href="css/leaflet.css">
+<link rel="stylesheet" href="css/L.Control.Locate.min.css">
+<link rel="stylesheet" href="css/fontawesome-all.min.css">
+<link rel="stylesheet" href="css/leaflet-measure.css">
+<link rel="stylesheet" href="css/MarkerCluster.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/heritage.css">
+</head><body>
+<header>
+<div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M3 30h28M6 30V14M28 30V14M11 30V14M23 30V14M17 30V14M3 14h28L17 4z" fill="none" stroke="#D6A84B" stroke-width="2" stroke-linejoin="round"/></svg>
+<div><h1>WebGIS Cagar Budaya Kota Magelang</h1><p>Pemetaan persebaran dan informasi objek cagar budaya</p></div></div>
+<p class="wil">Kota Magelang<br>Jawa Tengah, Indonesia</p></header>
+<main>
+<aside>
+<nav role="tablist"><button role="tab" data-t="0" aria-selected="true">Jelajah</button><button role="tab" data-t="1" aria-selected="false">Layer</button><button role="tab" data-t="2" aria-selected="false">Analisis</button></nav>
+
+<div class="tab" data-p="0">
+<section class="card abs"><h2>Abstrak</h2><p id="abstrak"></p></section>
+<section class="card"><div class="stat"><div><b id="total">0</b><span>objek cagar budaya</span></div><div><b id="nzona">0</b><span>poligon zona</span></div><div><b id="nkec">0</b><span>kecamatan</span></div></div>
+<div id="kat" role="group" aria-label="Filter kategori"></div></section>
+<section class="card"><h2>Pencarian</h2>
+<div class="row"><select id="fld" aria-label="Cari berdasarkan"></select><select id="kec" aria-label="Kecamatan"><option value="">Semua kecamatan</option></select></div>
+<input id="cari" type="search" placeholder="Ketik kata kunci" aria-label="Kata kunci">
+<p id="hasil" aria-live="polite"></p><ul id="daftar"></ul><button id="reset">Atur ulang</button></section>
+<section class="card" id="detail" aria-live="polite"><h2>Informasi objek</h2><p class="muted">Klik ikon di peta atau pilih nama dari daftar.</p></section>
+</div>
+
+<div class="tab" data-p="1" hidden>
+<section class="card"><h2>Daftar layer dan legenda</h2><div id="layers"></div></section>
+<section class="card"><h2>Tampilan titik</h2>
+<label><input type="checkbox" id="lbl"> Tampilkan label nama</label>
+<label><input type="checkbox" id="clu"> Kelompokkan titik (cluster)</label></section>
+<section class="card"><h2>Peta dasar</h2>
+<label><input type="radio" name="bm" value="esri" checked> Esri World Imagery</label>
+<label><input type="radio" name="bm" value="topo"> Esri Topografi</label>
+<label><input type="radio" name="bm" value="osm"> OpenStreetMap</label></section>
+</div>
+
+<div class="tab" data-p="2" hidden>
+<section class="card"><h2>Buffer dan query spasial</h2>
+<p class="muted">Cari objek cagar budaya lain dalam radius tertentu dari satu objek.</p>
+<label class="f">Objek pusat<select id="bsel"></select></label>
+<label class="f">Radius<select id="brad"><option value="250">250 m</option><option value="500" selected>500 m</option><option value="1000">1 km</option><option value="2000">2 km</option></select></label>
+<div class="row"><button id="bgo" class="pri">Jalankan buffer</button><button id="bclr">Hapus</button></div>
+<p id="bhasil" aria-live="polite"></p><ul id="blist"></ul></section>
+<section class="card"><h2>Alat ukur</h2><p class="muted">Gunakan ikon penggaris di kiri atas peta untuk mengukur jarak dan luas.</p></section>
+</div>
+</aside>
+<div id="map" class="nolabel"></div>
+</main>
+<script src="js/leaflet.js"></script>
+<script src="js/leaflet.markercluster.js"></script>
+<script src="js/L.Control.Locate.min.js"></script>
+<script src="js/leaflet-measure.js"></script>
+<script src="data/BatasKecamatan_1.js"></script>
+<script src="data/JaringanJalan_2.js"></script>
+<script src="data/ZonaCagarBudaya_3.js"></script>
+<script src="data/CagarBudaya_4.js"></script>
+<script src="js/heritage.js"></script>
+</body></html>
